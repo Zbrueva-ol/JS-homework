@@ -1,28 +1,93 @@
-<html>
-    <head>
-        <title>Форма входа</title>
-        <link rel="stylesheet" href="styles.css"/>
-        <script src="./index.js"> </script>
-    </head>
-    <body>
-        <header class ="header"> Шапка</header>
-        <main class ="main">
-            контент
-            im not a card
-            <div class ="card">
-                <h4 class ="card-header">Войти через соцсети</h4>
-                <button>Войти через госуслуги </button>
-                <button onclick="onMaxClick(); event.stopPropagation();"> Войти через макс </button>
+<!DOCTYPE html>
+<html lang="ru">
 
-                <input type="password">
-                <input type="email">
-                <div>   
-                    <input type="checkbox"><label> Запомнить пароль</label>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Форма авторизации</title>
+
+    <link rel="stylesheet" href="./styles.css">
+</head>
+
+<body>
+    <header class="header">
+        <p>Мой проект</p>
+    </header>
+    <main class="main">
+        <section class="form">
+            <h1 class="title">Авторизация</h1>
+            <form id="login-form">
+                <!-- Авторизация через социальные сети -->
+                <div class="social-login">
+                    <h2 class="social-login-header">
+                        Войти через соцсети
+                    </h2>
+                    <button type="button" class="social-button">
+                        ВКонтакте
+                    </button>
+                    <button type="button" class="social-button">
+                        Telegram
+                    </button>
+                </div>
+                <p class="form-divider">Или войдите по email</p>
+                <!-- Поле электронной почты -->
+                <div class="form-field">
+
+                    <label id="email">
+                        <input type="email" id="email-input" name="email" autocomplete="email" required
+                            aria-describedby="email-error" aria-invalid="false">
+                        <span>Email</span>
+                    </label>
+
+                    <div class="input-error" id="email-error" aria-live="polite">
+                        Неверный email
+                    </div>
+
                 </div>
 
-                <button>Войти</button>
-            </div>
-        </main>
-        <footer class ="footer"> Подвал</footer>
-    </body>
+                <!-- Поле пароля -->
+                <label id="password">
+                    <input type="password" id="password-input" name="password" autocomplete="current-password" required aria-invalid="false">
+                    <span>Пароль</span>
+                </label>
+
+                <div
+                class="form-message"
+                id="form-message"
+                role="status"
+                aria-live="polite"
+                ></div>
+
+                <!-- Сохранение сессии -->
+                <div class="remember-session">
+
+                    <input type="checkbox" id="remember" name="remember">
+
+                    <label for="remember">
+                        Сохранять сессию
+                    </label>
+
+                </div>
+
+                <!-- Кнопка авторизации -->
+                <button type="submit" class="button disable">
+                    Войти
+                </button>
+
+            </form>
+
+        </section>
+
+    </main>
+
+    <!-- Подвал страницы -->
+    <footer class="footer">
+        <p>© 2026 Мой проект</p>
+    </footer>
+
+    <script type="module" src="./index.ts"></script>
+
+</body>
+
 </html>
