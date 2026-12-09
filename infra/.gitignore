@@ -16,3 +16,11 @@ node_modules
 #!.yarn/cache
 .pnp.*
 dist/
+
+# Вложенный проект React
+my-app/
+
+# Зависимости и сборка
+node_modules/
+dist/
+coverage/
