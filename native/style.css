@@ -1,8 +1,14 @@
 @import url('https://fonts.googleapis.com/css2?family=Rubik:ital,wght@100;300;400;500&display=swap');
 
+input:focus-visible,
+button:focus-visible {
+    outline: 3px solid #003e70;
+    outline-offset: 3px;
+}
+
 :root {
-    --focus_color: #57b9ff;
-    --error_color:#ff5757;
+    --focus_color: #0066a6;
+    --error_color: #b42318;
 }
 
 *{
@@ -229,6 +235,26 @@ span{
     font-size: 14px;
 }
 
+.form-message:empty {
+    display: none;
+}
+
+.form-message.success {
+    color: #187a3d;
+    background-color: #eaf7ef;
+    padding: 10px;
+    border-radius: 6px;
+    font-size: 14px;
+}
+
+.form-message.error {
+    color: #b42318;
+    background-color: #fef3f2;
+    padding: 10px;
+    border-radius: 6px;
+    font-size: 14px;
+}
+
 /* Адаптивность */
 /* Планшеты и небольшие экраны */
 @media(max-width: 768px) {
@@ -290,5 +316,15 @@ span{
 
     75% {
         transform: translateX(4px);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
     }
 }

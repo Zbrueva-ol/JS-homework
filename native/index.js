@@ -71,10 +71,20 @@ function validateEmail() {
     }
 }
 
+function showFormMessage(message, type) {
+    formMessage.textContent = message
+
+    formMessage.classList.remove('success', 'error')
+
+    if (type) {
+        formMessage.classList.add(type)
+    }
+}
+
 function handleSubmit(event) {
     event.preventDefault()
 
-    formMessage.textContent = ''
+    showFormMessage('', '')
 
     const isEmailValid = validateEmail()
 
@@ -87,8 +97,13 @@ function handleSubmit(event) {
 
     if (password.length < 8) {
         form.password.classList.add('error')
-        formMessage.textContent = 'Пароль должен содержать не менее 8 символов'
         passwordInput.setAttribute('aria-invalid', 'true')
+
+        showFormMessage(
+            'Пароль должен содержать не менее 8 символов',
+            'error'
+        )
+
         return
     }
 
@@ -96,35 +111,68 @@ function handleSubmit(event) {
     passwordInput.setAttribute('aria-invalid', 'false')
 
     if (email === correctEmail && password === correctPassword) {
-        saveSession(email)
-        formMessage.textContent = 'Вы успешно вошли!'
+        saveSession(email, password)
+
+        showFormMessage(
+            'Вы успешно вошли!',
+            'success'
+        )
     } else {
-        formMessage.textContent = 'Неверный email или пароль'
+        showFormMessage(
+            'Неверный email или пароль',
+            'error'
+        )
     }
 }
 
-function saveSession(email) {
-    if (rememberCheckbox.checked) {
-        localStorage.setItem('authEmail', email)
-        sessionStorage.removeItem('authEmail')
-    } else {
-        sessionStorage.setItem('authEmail', email)
-        localStorage.removeItem('authEmail')
-    }
+function saveSession(email, password) {
+    const storage = rememberCheckbox.checked
+        ? localStorage
+        : sessionStorage
+
+    const otherStorage = rememberCheckbox.checked
+        ? sessionStorage
+        : localStorage
+
+    storage.setItem('authEmail', email)
+    storage.setItem('authPassword', password)
+
+    otherStorage.removeItem('authEmail')
+    otherStorage.removeItem('authPassword')
 }
 
 function restoreSession() {
-    const savedEmail = localStorage.getItem('authEmail') || sessionStorage.getItem('authEmail')
+    const localEmail = localStorage.getItem('authEmail')
+    const localPassword = localStorage.getItem('authPassword')
 
-    if (savedEmail) {
+    const sessionEmail = sessionStorage.getItem('authEmail')
+    const sessionPassword = sessionStorage.getItem('authPassword')
+
+    let savedEmail = null
+    let savedPassword = null
+    let isRemembered = false
+
+
+    if (localEmail && localPassword) {
+        savedEmail = localEmail
+        savedPassword = localPassword
+        isRemembered = true
+    }
+
+    else if (sessionEmail && sessionPassword) {
+        savedEmail = sessionEmail
+        savedPassword = sessionPassword
+    }
+
+    if (savedEmail && savedPassword) {
         emailInput.value = savedEmail
+        passwordInput.value = savedPassword
 
         form.email.classList.add('filed')
-
-        rememberCheckbox.checked = Boolean(
-            localStorage.getItem('authEmail')
-        )
+        form.password.classList.add('filed')
     }
+
+    rememberCheckbox.checked = isRemembered
 }
 
 form.email.oninput = (e) => handleInput(e, 'email')
