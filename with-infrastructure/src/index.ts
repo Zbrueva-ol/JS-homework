@@ -102,7 +102,7 @@ function handleSubmit(event: SubmitEvent): void {
   passwordInput.setAttribute(`aria-invalid`, `false`)
 
   if (isCorrectCredentials(email, password)) {
-    saveSession(email)
+    saveSession(email, password)
     formMessage.textContent = `Вы успешно вошли!`
   } else {
     formMessage.textContent = `Неверный email или пароль`
@@ -110,26 +110,52 @@ function handleSubmit(event: SubmitEvent): void {
 }
 
 // Сохраняем сессию
-function saveSession(email: string): void {
-  if (rememberCheckbox.checked) {
-    localStorage.setItem(`authEmail`, email)
-    sessionStorage.removeItem(`authEmail`)
-  } else {
-    sessionStorage.setItem(`authEmail`, email)
-    localStorage.removeItem(`authEmail`)
-  }
+function saveSession(email: string, password: string): void {
+  const storage = rememberCheckbox.checked
+    ? localStorage
+    : sessionStorage
+
+  const otherStorage = rememberCheckbox.checked
+    ? sessionStorage
+    : localStorage
+
+  storage.setItem(`authEmail`, email)
+  storage.setItem(`authPassword`, password)
+
+  otherStorage.removeItem(`authEmail`)
+  otherStorage.removeItem(`authPassword`)
 }
 
 // Восстанавливаем сохраненную сессию
 function restoreSession(): void {
-  const savedEmail = localStorage.getItem(`authEmail`) || sessionStorage.getItem(`authEmail`)
+  const localEmail = localStorage.getItem(`authEmail`)
+  const localPassword = localStorage.getItem(`authPassword`)
 
-  if (savedEmail) {
-    emailInput.value = savedEmail
-    form.email.classList.add(`filed`)
+  const sessionEmail = sessionStorage.getItem(`authEmail`)
+  const sessionPassword = sessionStorage.getItem(`authPassword`)
 
-    rememberCheckbox.checked = Boolean(localStorage.getItem(`authEmail`))
+  let savedEmail: string | null = null
+  let savedPassword: string | null = null
+  let isRemembered = false
+
+  if (localEmail && localPassword) {
+    savedEmail = localEmail
+    savedPassword = localPassword
+    isRemembered = true
+  } else if (sessionEmail && sessionPassword) {
+    savedEmail = sessionEmail
+    savedPassword = sessionPassword
   }
+
+  if (savedEmail && savedPassword) {
+    emailInput.value = savedEmail
+    passwordInput.value = savedPassword
+
+    form.email.classList.add(`filed`)
+    form.password.classList.add(`filed`)
+  }
+
+  rememberCheckbox.checked = isRemembered
 }
 
 // Подключаем обработчики событий
