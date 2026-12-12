@@ -25,12 +25,12 @@ describe('Проверка хранилища авторизации', () => {
     useAuthStore.getState().validateEmail()
 
     expect(useAuthStore.getState().emailError).toBe(
-      'Введите корректный email',
+      'Мы обыскали весь сервер, но такого пользователя не нашли. Точно регистрировался?',
     )
   })
 
   it('удаляет ошибку email', () => {
-    useAuthStore.setState({ emailError: 'Введите корректный email' })
+    useAuthStore.setState({ emailError: 'Мы обыскали весь сервер, но такого пользователя не нашли. Точно регистрировался?' })
 
     useAuthStore.getState().clearEmailError()
 

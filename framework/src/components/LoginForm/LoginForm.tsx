@@ -31,11 +31,7 @@ export function LoginForm() {
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
     login()
-  }
-
-  const isFilled = Boolean(email && password)
-
-  return (
+  }  return (
     <section className="form">
       <h1 className="title">Авторизация</h1>
 
@@ -78,12 +74,8 @@ export function LoginForm() {
           </label>
         </div>
 
-        <button
-          type="submit"
-          className={`button ${isFilled ? '' : 'disable'}`}
-          disabled={!isFilled}
-        >
-          Войти
+        <button type="submit" className="button">
+          Рискнуть и войти
         </button>
 
         <div
@@ -94,6 +86,10 @@ export function LoginForm() {
         >
           {message}
         </div>
+
+        {messageType === "success" && (
+          <img className="success-image" src="https://webcalypt.cloud/img/convert/24841/20266/JabFhVfufor6wa9gGN3vfGsVCpuI5Uo4AgSIopXEB23JWu3eRtA54k0t2SXmb6hnmvjVlHwdypOcDZgIOTXrfdHeaxogHclVsywh0Vb3OEul8T7bAQ6oGbzY2XOEGYlh.jpeg.avif" alt="Успешная авторизация" />
+        )}
       </form>
     </section>
   )

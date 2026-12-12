@@ -66,10 +66,10 @@ export const useAuthStore = create<AuthState>((set, get) => ({
   validateEmail: () => {
     const { email } = get()
 
-    if (isValidEmail(email)) {
+    if (isValidEmail(email) && email.trim() === "example@test.ex") {
         set({ emailError: '' })
     } else {
-        set({ emailError: 'Введите корректный email' })
+        set({ emailError: 'Мы обыскали весь сервер, но такого пользователя не нашли. Точно регистрировался?' })
     }
   },
 
@@ -102,9 +102,14 @@ export const useAuthStore = create<AuthState>((set, get) => ({
   login: () => {
     const { email, password, remember } = get()
 
-    if (!isValidEmail(email)) {
+    if (!email.trim() || !password) {
+      set({emailError:"",passwordError:"",message:"Пустота — это красиво, но войти с ней не получится.",messageType:"error"});
+      return;
+    }
+
+    if (!isValidEmail(email) || email.trim() !== "example@test.ex") {
       set({
-        emailError: 'Введите корректный email',
+        emailError: 'Мы обыскали весь сервер, но такого пользователя не нашли. Точно регистрировался?',
         passwordError: '',
         message: '',
         messageType: null,
@@ -124,8 +129,9 @@ export const useAuthStore = create<AuthState>((set, get) => ({
 
     if (!isCorrectCredentials(email, password)) {
       set({
-        message: 'Неверный email или пароль',
-        messageType: 'error',
+        passwordError: "Попробуй еще раз, только без кота на клавиатуре.",
+        message: "",
+        messageType: null,
       })
       return
     }

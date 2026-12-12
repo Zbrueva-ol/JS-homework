@@ -33,15 +33,16 @@ describe('Форма авторизации', () => {
     expect(screen.getByLabelText('Электронная почта')).toBeTruthy()
     expect(screen.getByLabelText('Пароль')).toBeTruthy()
     expect(screen.getByLabelText('Сохранять сессию')).toBeTruthy()
-    expect(screen.getByRole('button', { name: 'Войти' })).toBeTruthy()
+    expect(screen.getByRole('button', { name: "Рискнуть и войти" })).toBeTruthy()
   })
 
-  it('блокирует кнопку при пустых полях', () => {
+  it('показывает сообщение при пустой форме', async () => {
+    const user = userEvent.setup()
     render(<LoginForm />)
-
-    const button = screen.getByRole('button', { name: 'Войти' })
-
-    expect(button.hasAttribute('disabled')).toBe(true)
+    const button = screen.getByRole('button', { name: 'Рискнуть и войти' })
+    expect(button.hasAttribute('disabled')).toBe(false)
+    await user.click(button)
+    expect(screen.getByText('Пустота — это красиво, но войти с ней не получится.')).toBeTruthy()
   })
 
   it('показывает ошибку email при потере фокуса', async () => {
@@ -53,7 +54,7 @@ describe('Форма авторизации', () => {
     await user.click(emailInput)
     await user.tab()
 
-    expect(screen.getByText('Введите корректный email')).toBeTruthy()
+    expect(screen.getByText('Мы обыскали весь сервер, но такого пользователя не нашли. Точно регистрировался?')).toBeTruthy()
   })
 
   it('убирает ошибку email при возвращении к полю', async () => {
@@ -65,11 +66,11 @@ describe('Форма авторизации', () => {
     await user.type(emailInput, 'wrong-email')
     await user.tab()
 
-    expect(screen.getByText('Введите корректный email')).toBeTruthy()
+    expect(screen.getByText('Мы обыскали весь сервер, но такого пользователя не нашли. Точно регистрировался?')).toBeTruthy()
 
     await user.click(emailInput)
 
-    expect(screen.queryByText('Введите корректный email')).toBeNull()
+    expect(screen.queryByText('Мы обыскали весь сервер, но такого пользователя не нашли. Точно регистрировался?')).toBeNull()
   })
 
   it('показывает сообщение об успешной авторизации', async () => {
@@ -86,7 +87,7 @@ describe('Форма авторизации', () => {
       'TEST123JS!',
     )
 
-    await user.click(screen.getByRole('button', { name: 'Войти' }))
+    await user.click(screen.getByRole('button', { name: "Рискнуть и войти" }))
 
     expect(screen.getByText('Вы успешно вошли!')).toBeTruthy()
   })
@@ -105,7 +106,7 @@ describe('Форма авторизации', () => {
       '1234567',
     )
 
-    await user.click(screen.getByRole('button', { name: 'Войти' }))
+    await user.click(screen.getByRole('button', { name: "Рискнуть и войти" }))
 
     expect(
       screen.getByText('Пароль должен содержать не менее 8 символов'),
