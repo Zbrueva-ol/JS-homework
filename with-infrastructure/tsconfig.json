@@ -39,6 +39,10 @@
     "isolatedModules": true,
     "noUncheckedSideEffectImports": true,
     "moduleDetection": "force",
-    "skipLibCheck": true,
-  }
+    "skipLibCheck": true
+  },
+
+  "include": ["src/**/*.ts"],
+
+  "exclude": ["my-app", "node_modules", "dist"]
 }
